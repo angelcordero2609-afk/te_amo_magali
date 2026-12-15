@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="pagina-velas">
+
+    <div class="control-musica">
+        <audio id="musicaFondo" loop>
+            <source src="musica/cancion1.mp3" type="audio/mpeg">
+        </audio>
+        <button id="btnMusica" class="btn-musica" type="button">🎵 Poner música</button>
+    </div>
+
+    <main class="contenedor-velas">
+        <span class="etiqueta">Gracias por todo mi amor</span>
+        <h1>Toca cada vela para encenderla</h1>
+        <p class="instruccion-velas">
+            Estas 4 velas representan nuestro amor, al igual que estas velas inmortales, nuestro amor jamas se va a apagar.
+        </p>
+
+        <div class="fila-velas">
+            <button class="vela-item" type="button" data-indice="0" aria-label="Encender vela 1">
+                <div class="llama"></div>
+                <div class="mecha"></div>
+                <div class="cilindro"></div>
+                <span class="nombre-vela">Vela 1</span>
+            </button>
+
+            <button class="vela-item" type="button" data-indice="1" aria-label="Encender vela 2">
+                <div class="llama"></div>
+                <div class="mecha"></div>
+                <div class="cilindro"></div>
+                <span class="nombre-vela">Vela 2</span>
+            </button>
+
+            <button class="vela-item" type="button" data-indice="2" aria-label="Encender vela 3">
+                <div class="llama"></div>
+                <div class="mecha"></div>
+                <div class="cilindro"></div>
+                <span class="nombre-vela">Vela 3</span>
+            </button>
+
+            <button class="vela-item" type="button" data-indice="3" aria-label="Encender vela 4">
+                <div class="llama"></div>
+                <div class="mecha"></div>
+                <div class="cilindro"></div>
+                <span class="nombre-vela">Vela 4</span>
+            </button>
+        </div>
+
+        <section id="panelPoema" class="panel-poema" aria-live="polite">
+            <h2 id="tituloPoema">Aún no has encendido ninguna vela</h2>
+            <p id="textoPoema" class="texto-poema">
+                Toca cualquiera de las cuatro velas de arriba para descubrir su poema o dedicatoria.
+            </p>
+        </section>
+
+        <div class="zona-regreso">
+            <a href="index.html" class="enlace-volver">← Volver al inicio</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

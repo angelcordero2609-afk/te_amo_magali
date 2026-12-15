@@ -1,0 +1,990 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fdf8f5;
+    color: #5c4b43;
+    font-family: 'Quicksand', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Control flotante de música --- */
+.control-musica {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+.btn-musica {
+    background-color: #fffaf7;
+    color: #6e4e42;
+    border: 1px solid #ebd5cb;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(92, 75, 67, 0.1);
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-musica:hover {
+    background-color: #fae8e0;
+    transform: translateY(-2px);
+}
+
+/* --- Bienvenida --- */
+.bienvenida {
+    background: linear-gradient(180deg, #fae8e0 0%, #fdf8f5 100%);
+    padding: 90px 20px 50px;
+    text-align: center;
+}
+
+.bienvenida-contenido {
+    max-width: 720px;
+    margin: 0 auto;
+    animation: entradaSuave 1s ease-out;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #f3d5c8;
+    color: #8c5a48;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.bienvenida h1 {
+    font-family: 'Lora', serif;
+    font-size: 2.5rem;
+    color: #4a352d;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.mensaje-principal {
+    font-size: 1.12rem;
+    color: #6e5950;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 25px 30px;
+    border-radius: 18px;
+    border: 1px solid #f0dfd7;
+    box-shadow: 0 10px 25px rgba(140, 90, 72, 0.05);
+}
+
+.subtitulo {
+    font-family: 'Lora', serif;
+    text-align: center;
+    font-size: 2rem;
+    color: #4a352d;
+    margin-bottom: 40px;
+}
+
+.subtitulo::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #e2b4a2;
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+/* --- Sección de Cartas --- */
+.seccion-cartas {
+    max-width: 780px;
+    margin: 20px auto 50px;
+    padding: 0 20px;
+}
+
+.lista-cartas {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.carta {
+    background-color: #fffdfb;
+    border: 1px solid #eedcd3;
+    border-left: 5px solid #e2b4a2;
+    border-radius: 16px;
+    padding: 30px 34px;
+    box-shadow: 0 10px 28px rgba(92, 75, 67, 0.06);
+}
+
+.carta-encabezado {
+    margin-bottom: 16px;
+    border-bottom: 1px dashed #ebd8cf;
+    padding-bottom: 12px;
+}
+
+.carta-fecha {
+    font-size: 0.85rem;
+    color: #9e7b6c;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.carta-encabezado h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.4rem;
+    color: #4a352d;
+}
+
+.carta-cuerpo p {
+    margin-bottom: 14px;
+    color: #635047;
+    font-size: 1.05rem;
+}
+
+.carta-firma {
+    margin-top: 18px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    text-align: right;
+    color: #8c5a48;
+    font-size: 1.05rem;
+}
+
+/* --- Álbum de Fotos --- */
+.galeria-contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 20px 70px;
+}
+
+.album {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+}
+
+.tarjeta-foto {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 16px 16px 24px 16px;
+    box-shadow: 0 12px 30px rgba(92, 75, 67, 0.07);
+    border: 1px solid #f5ebe6;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tarjeta-foto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(92, 75, 67, 0.12);
+}
+
+.marco-imagen {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #f7ece6;
+    margin-bottom: 18px;
+}
+
+.marco-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.tarjeta-foto:hover .marco-imagen img {
+    transform: scale(1.04);
+}
+
+.pie-foto {
+    padding: 0 8px;
+    text-align: center;
+}
+
+.pie-foto h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.25rem;
+    color: #4a352d;
+    margin-bottom: 8px;
+}
+
+.pie-foto p {
+    font-size: 0.98rem;
+    color: #78635a;
+}
+
+/* --- Botón de redirección --- */
+.zona-boton-final {
+    text-align: center;
+    margin-top: 70px;
+    padding: 40px 20px;
+    background-color: #fae8e0;
+    border-radius: 22px;
+}
+
+.texto-invitacion {
+    font-family: 'Lora', serif;
+    font-size: 1.3rem;
+    color: #4a352d;
+    margin-bottom: 20px;
+}
+
+.boton-principal {
+    display: inline-block;
+    background-color: #d99b84;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(217, 155, 132, 0.35);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.boton-principal:hover {
+    background-color: #c9866d;
+    transform: translateY(-3px);
+}
+
+.pie-pagina {
+    text-align: center;
+    padding: 30px 20px;
+    color: #9e887e;
+    font-size: 0.9rem;
+    border-top: 1px solid #f2e4dd;
+}
+
+/* =========================================
+   HOJAS VERDES COLECCIONABLES (INDEX)
+   ========================================= */
+.zona-hoja {
+    display: flex;
+    padding: 14px 20px;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+}
+
+.zona-hoja-1 {
+    justify-content: flex-end;
+    max-width: 720px;
+    margin: 10px auto 0;
+}
+
+.zona-hoja-2 {
+    justify-content: flex-start;
+    margin-top: 16px;
+}
+
+.zona-hoja-3 {
+    justify-content: flex-end;
+    grid-column: 1 / -1;
+}
+
+.zona-hoja-4 {
+    justify-content: flex-start;
+    grid-column: 1 / -1;
+}
+
+.zona-hoja-5 {
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.hoja-coleccionable {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 44px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #74b089 0%, #48855f 65%, #346848 100%);
+    box-shadow: 0 5px 14px rgba(45, 92, 63, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    animation: brisaHoja 2.6s infinite alternate ease-in-out;
+    transition: transform 0.35s ease, opacity 0.45s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hoja-forma-1 { border-radius: 0 75% 0 75%; transform: rotate(-12deg); }
+.hoja-forma-2 { border-radius: 75% 0 75% 0; transform: rotate(10deg); }
+.hoja-forma-3 { border-radius: 8% 82% 14% 78%; transform: rotate(-18deg); }
+.hoja-forma-4 { border-radius: 80% 10% 76% 14%; transform: rotate(15deg); }
+.hoja-forma-5 { border-radius: 12% 80% 10% 82%; transform: rotate(-6deg); }
+
+.hoja-coleccionable:hover,
+.hoja-coleccionable:active {
+    transform: scale(1.18) rotate(0deg);
+}
+
+.hoja-coleccionable.recogida {
+    opacity: 0;
+    transform: scale(1.55) translateY(-10px);
+    pointer-events: none;
+}
+
+@keyframes brisaHoja {
+    0% {
+        filter: brightness(0.96);
+        translate: 0 0;
+    }
+    100% {
+        filter: brightness(1.12);
+        translate: 0 -4px;
+    }
+}
+
+.boton-bloqueado {
+    background-color: #d8c7c0;
+    color: #fffaf7;
+    box-shadow: none;
+    pointer-events: none;
+    cursor: default;
+}
+
+.boton-desbloqueado {
+    background-color: #4f8a66;
+    box-shadow: 0 8px 20px rgba(79, 138, 102, 0.35);
+    animation: entradaSuave 0.5s ease-out;
+}
+
+.boton-desbloqueado:hover {
+    background-color: #3f7554;
+}
+
+/* =========================================
+   PÁGINA EXTRA: ESTILO LIBRETA DE BOSQUE
+   ========================================= */
+.pagina-bosque {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #d7eadf 0%, #edf6f0 50%, #e1efe6 100%);
+    color: #1f3829;
+    padding: 85px 18px 55px;
+}
+
+.btn-musica-verde {
+    background-color: #f4faf6;
+    color: #244030;
+    border-color: #b2d1be;
+    box-shadow: 0 6px 18px rgba(31, 56, 41, 0.1);
+}
+
+.btn-musica-verde:hover {
+    background-color: #e3f2e8;
+}
+
+.contenedor-bosque {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.encabezado-bosque {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.etiqueta-verde {
+    display: inline-block;
+    background-color: #c2e0cd;
+    color: #1c442e;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.encabezado-bosque h1 {
+    font-family: 'Lora', serif;
+    font-size: 2.15rem;
+    color: #1a3325;
+    line-height: 1.25;
+    margin-bottom: 10px;
+}
+
+.intro-bosque {
+    color: #3b5c49;
+    font-size: 1rem;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+.escena-arbol {
+    display: flex;
+    justify-content: center;
+    margin: 8px auto 24px;
+}
+
+.arbol-ilustracion {
+    width: 245px;
+    max-width: 100%;
+    height: auto;
+    animation: balanceoArbol 5s ease-in-out infinite;
+}
+
+.hoja-arbol {
+    opacity: 0.35;
+    transition: opacity 0.5s ease, fill 0.5s ease, filter 0.5s ease;
+}
+
+.hoja-arbol.hoja-arbol-activa {
+    opacity: 1;
+    fill: #9be0b2;
+    filter: drop-shadow(0 0 6px rgba(155, 224, 178, 0.95));
+}
+
+@keyframes balanceoArbol {
+    0%, 100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1.2deg); }
+}
+
+.libreta-verde {
+    position: relative;
+    background-color: #fbfdfb;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(84, 138, 104, 0.14) 32px
+    );
+    border: 1px solid #bcd8c7;
+    border-top: 4px solid #457d5b;
+    border-radius: 6px 16px 16px 6px;
+    padding: 28px 24px 24px;
+    box-shadow: 0 10px 24px rgba(27, 54, 39, 0.06);
+    margin-bottom: 22px;
+}
+
+.pestana-libreta {
+    display: inline-block;
+    background-color: #457d5b;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.libreta-verde h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.45rem;
+    color: #1a3325;
+    margin-bottom: 12px;
+}
+
+.libreta-verde p {
+    color: #2f4d3c;
+    font-size: 1.02rem;
+    line-height: 32px;
+    margin-bottom: 10px;
+}
+
+.firma-libreta {
+    margin-top: 12px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    text-align: right;
+    color: #2d5e41;
+    font-weight: 600;
+}
+
+.nota-arbol-card {
+    background-color: #e6f2ea;
+    border: 1px dashed #6ca381;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+}
+
+.encabezado-nota-arbol {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.sello-hoja {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #265238;
+}
+
+.btn-hoja-suave {
+    background-color: #ffffff;
+    color: #265238;
+    border: 1px solid #9cc4ac;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-hoja-suave:hover {
+    background-color: #d6eadc;
+}
+
+.cuaderno-escritura {
+    background-color: #f4faf6;
+    border: 1px solid #b5d3c1;
+    border-radius: 14px;
+    padding: 24px 22px;
+    box-shadow: 0 10px 24px rgba(27, 54, 39, 0.06);
+}
+
+.barra-cuaderno {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.cuaderno-escritura h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.4rem;
+    color: #1a3325;
+}
+
+.etiqueta-privado {
+    font-size: 0.78rem;
+    font-weight: 600;
+    background-color: #d7ece0;
+    color: #275239;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.ayuda-escritura {
+    font-size: 0.94rem;
+    color: #436350;
+    margin-bottom: 12px;
+}
+
+.area-texto-cuaderno {
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #9ec2ac;
+    background-color: #ffffff;
+    color: #1b3325;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: vertical;
+    min-height: 130px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.area-texto-cuaderno:focus {
+    outline: none;
+    border-color: #3f7a56;
+    box-shadow: 0 0 0 3px rgba(63, 122, 86, 0.18);
+}
+
+.acciones-escritura {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-verde-principal,
+.btn-verde-secundario {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-verde-principal {
+    background-color: #3f7a56;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(63, 122, 86, 0.24);
+}
+
+.btn-verde-principal:hover {
+    background-color: #316345;
+    transform: translateY(-2px);
+}
+
+.btn-verde-secundario {
+    background-color: #e1efe6;
+    color: #244231;
+    border: 1px solid #b1cfc0;
+}
+
+.btn-verde-secundario:hover {
+    background-color: #cfe3d7;
+}
+
+.estado-escritura {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #2c5e40;
+    min-height: 22px;
+}
+
+.enlace-volver-verde {
+    display: inline-block;
+    color: #265238;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* =========================================
+   SEGUNDA PÁGINA: 4 VELAS MINIMALISTAS
+   ========================================= */
+.pagina-velas {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fae8e0 0%, #fdf8f5 65%, #f9ede6 100%);
+    padding: 85px 18px 50px;
+}
+
+.contenedor-velas {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contenedor-velas h1 {
+    font-family: 'Lora', serif;
+    font-size: 2.1rem;
+    color: #4a352d;
+    margin-bottom: 12px;
+    line-height: 1.25;
+}
+
+.instruccion-velas {
+    color: #78635a;
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto 20px;
+}
+
+.fila-velas {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 36px;
+    margin: 35px auto 40px;
+    flex-wrap: wrap;
+}
+
+.vela-item {
+    background: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease;
+}
+
+.vela-item:active {
+    transform: scale(0.95);
+}
+
+.llama {
+    width: 14px;
+    height: 24px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 72%, #fff8c9 15%, #ffb84d 58%, #f07438 100%);
+    opacity: 0;
+    transform: scale(0) translateY(8px);
+    transform-origin: bottom center;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    margin-bottom: 2px;
+}
+
+.vela-item.encendida .llama {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    box-shadow: 0 0 14px rgba(255, 184, 77, 0.9), 0 0 28px rgba(240, 116, 56, 0.5);
+    animation: flamaSuave 1.2s infinite alternate ease-in-out;
+}
+
+.mecha {
+    width: 2px;
+    height: 7px;
+    background-color: #5c4b43;
+    border-radius: 2px;
+}
+
+.cilindro {
+    width: 34px;
+    height: 68px;
+    border-radius: 10px 10px 6px 6px;
+    background: linear-gradient(90deg, #e8c3b3 0%, #fae8e0 45%, #dfb4a2 100%);
+    box-shadow: inset 0 4px 6px rgba(255, 255, 255, 0.6), 0 6px 12px rgba(92, 75, 67, 0.12);
+    transition: background 0.35s ease;
+}
+
+.vela-item.encendida .cilindro {
+    background: linear-gradient(90deg, #f2cfc0 0%, #fff4ee 45%, #e6bca9 100%);
+}
+
+.nombre-vela {
+    margin-top: 10px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #78635a;
+}
+
+.panel-poema {
+    background-color: #fffdfb;
+    border: 1px solid #eedcd3;
+    border-radius: 20px;
+    padding: 26px 24px;
+    box-shadow: 0 12px 30px rgba(92, 75, 67, 0.07);
+    text-align: center;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.panel-poema.visible {
+    animation: entradaSuave 0.4s ease-out;
+}
+
+.panel-poema h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.35rem;
+    color: #4a352d;
+    margin-bottom: 12px;
+}
+
+.texto-poema {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.08rem;
+    color: #635047;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.zona-regreso {
+    margin-top: 28px;
+}
+
+.enlace-volver {
+    display: inline-block;
+    color: #8c5a48;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@keyframes entradaSuave {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flamaSuave {
+    0% { transform: scale(0.95) rotate(-3deg); }
+    100% { transform: scale(1.06, 1.12) rotate(3deg); }
+}
+
+/* =========================================
+   AJUSTES PARA CELULARES (Pantallas < 650px)
+   ========================================= */
+@media (max-width: 650px) {
+    .control-musica {
+        top: 12px;
+        right: 12px;
+    }
+
+    .btn-musica {
+        padding: 8px 14px;
+        font-size: 0.82rem;
+    }
+
+    .bienvenida {
+        padding: 75px 16px 40px;
+    }
+
+    .bienvenida h1 {
+        font-size: 1.85rem;
+    }
+
+    .mensaje-principal {
+        font-size: 1rem;
+        padding: 20px 18px;
+        line-height: 1.55;
+    }
+
+    .subtitulo {
+        font-size: 1.65rem;
+        margin-bottom: 28px;
+    }
+
+    .seccion-cartas {
+        padding: 0 16px;
+        margin-bottom: 40px;
+    }
+
+    .carta {
+        padding: 22px 20px;
+        border-left-width: 4px;
+    }
+
+    .carta-encabezado h3 {
+        font-size: 1.2rem;
+    }
+
+    .carta-cuerpo p {
+        font-size: 0.98rem;
+    }
+
+    .galeria-contenedor {
+        padding: 15px 16px 50px;
+    }
+
+    .album {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .marco-imagen {
+        height: 240px;
+    }
+
+    .zona-boton-final {
+        margin-top: 45px;
+        padding: 30px 18px;
+    }
+
+    .texto-invitacion {
+        font-size: 1.15rem;
+    }
+
+    .boton-principal {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+
+    .pagina-bosque {
+        padding: 75px 14px 45px;
+    }
+
+    .encabezado-bosque h1 {
+        font-size: 1.72rem;
+    }
+
+    .libreta-verde {
+        padding: 22px 18px;
+        background-image: none;
+    }
+
+    .libreta-verde p {
+        line-height: 1.65;
+    }
+
+    .cuaderno-escritura {
+        padding: 20px 16px;
+    }
+
+    .acciones-escritura {
+        flex-direction: column;
+    }
+
+    .btn-verde-principal,
+    .btn-verde-secundario {
+        width: 100%;
+    }
+
+    .pagina-velas {
+        padding: 75px 14px 40px;
+    }
+
+    .contenedor-velas h1 {
+        font-size: 1.7rem;
+    }
+
+    .fila-velas {
+        gap: 22px;
+        margin: 25px auto 32px;
+    }
+
+    .cilindro {
+        width: 30px;
+        height: 60px;
+    }
+
+    .panel-poema {
+        padding: 22px 18px;
+    }
+
+    .panel-poema h2 {
+        font-size: 1.2rem;
+    }
+
+    .texto-poema {
+        font-size: 1rem;
+    }
+}
+
+.texto-nota-arbol {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: #233f2f;
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.texto-nota-arbol.saliendo {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+.texto-nota-arbol.entrando {
+    animation: entrarNotaSuave 0.35s ease-out forwards;
+}
+
+@keyframes entrarNotaSuave {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

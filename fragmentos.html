@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las hojas del Árbol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="pagina-bosque">
+
+    <div class="control-musica">
+        <audio id="musicaFondo" loop>
+            <source src="musica/cancions.mp3" type="audio/mpeg">
+        </audio>
+        <button id="btnMusica" class="btn-musica btn-musica-verde" type="button">🎵 Pon música</button>
+    </div>
+
+    <main class="contenedor-bosque">
+        <header class="encabezado-bosque">
+            <span class="etiqueta-verde">Las hojas del Árbol</span>
+            <h1>Aqui van las hojas</h1>
+            <p class="intro-bosque" id="resumenHojasArbol">
+                Reuniste las 5 hojas y el árbol despertó con otro aire: más tranquilo, más verde, como un respiro en medio del día.
+            </p>
+        </header>
+
+        <!-- Árbol detallado con copa orgánica y 5 hojas especiales que brillan -->
+        <section class="escena-arbol" aria-label="Árbol del bosque">
+            <svg class="arbol-ilustracion" viewBox="0 0 280 240" role="img" aria-label="Árbol frondoso con hojas verdes">
+                <!-- Suelo / pasto -->
+                <path d="M45 212 Q140 202 235 212 Q140 222 45 212 Z" fill="#9bc7ab" opacity="0.75" />
+
+                <!-- Tronco y ramas orgánicas -->
+                <path
+                    d="M124 210 C127 176, 130 146, 126 116 L94 94 L98 88 L128 108 L130 74 L137 74 L136 106 L174 82 L178 88 L142 114 L162 132 L157 137 L140 122 C141 152, 146 180, 152 210 Z"
+                    fill="#5a4335"
+                />
+                <path d="M132 145 L112 132" stroke="#5a4335" stroke-width="5" stroke-linecap="round" fill="none" />
+
+                <!-- Copa orgánica formada por grupos de hojas -->
+                <path d="M140 26 C166 28, 186 46, 192 68 C216 70, 232 90, 224 114 C216 134, 192 140, 168 134 C154 142, 126 142, 112 134 C88 140, 64 134, 56 114 C48 90, 64 70, 88 68 C94 46, 114 28, 140 26 Z" fill="#4f8964" />
+                <path d="M138 36 C158 38, 174 52, 178 70 C196 74, 208 90, 200 108 C192 122, 172 126, 152 120 C138 126, 120 126, 106 120 C86 126, 68 120, 62 104 C56 88, 70 72, 88 70 C94 52, 112 38, 138 36 Z" fill="#6ca680" opacity="0.88" />
+                <path d="M96 76 C112 62, 136 60, 152 74 C142 88, 114 92, 96 76 Z" fill="#89be9b" opacity="0.65" />
+                <path d="M148 86 C168 78, 188 88, 190 104 C174 112, 156 108, 148 86 Z" fill="#89be9b" opacity="0.55" />
+
+                <!-- 5 hojas especiales recolectadas -->
+                <path class="hoja-arbol hoja-arbol-1" d="M92 64 C104 54, 120 58, 124 70 C112 78, 96 74, 92 64 Z" fill="#3b6e4e" />
+                <path class="hoja-arbol hoja-arbol-2" d="M158 58 C172 52, 186 60, 186 74 C172 78, 158 70, 158 58 Z" fill="#3b6e4e" />
+                <path class="hoja-arbol hoja-arbol-3" d="M74 98 C88 92, 102 100, 100 114 C86 116, 74 108, 74 98 Z" fill="#3b6e4e" />
+                <path class="hoja-arbol hoja-arbol-4" d="M132 42 C144 34, 156 42, 152 56 C140 58, 130 52, 132 42 Z" fill="#3b6e4e" />
+                <path class="hoja-arbol hoja-arbol-5" d="M178 96 C192 92, 204 102, 200 114 C186 116, 176 108, 178 96 Z" fill="#3b6e4e" />
+            </svg>
+        </section>
+
+        <!-- Estilo libreta / bitácora verde -->
+        <article class="libreta-verde">
+            <div class="pestana-libreta">Nota de tu novio que te ama mucho</div>
+            <h2>Para ti, Magali</h2>
+            <p>
+                Hola amor, quiero decirte que estoy orgulloso de ti, estoy orgulloso de que estes aqui ahora, tu eres una mujer muy fuerte, y te admiro, admiro tu capacidad de aguantar, admiro tu capacidad de amar y de seguir adelante, te amo y no estas sola, mientras yo respire, siempre tendras un hogar y un lugar al cual regresar.
+            </p>
+            <p>
+                    Espero que te esté gustando este detalle hasta ahora jshajs. Con este espacio quise lograr algo mas personal para ti, algo mas intimo. Y de todo corazon espero que te guste y que lo disfrutes. Te amo mucho, Magali. 
+
+            </p>
+            <div class="firma-libreta">att. Your baby</div>
+        </article>
+
+        <!-- Hoja caída / Nota del árbol alternable -->
+
+        <!-- Espacio de escritura para descargar en imagen .jpg -->
+        <section class="cuaderno-escritura" aria-labelledby="tituloEscritura">
+            <div class="barra-cuaderno">
+                <h2 id="tituloEscritura">Tu espacio para escribir</h2>
+                <span class="etiqueta-privado">Te amo</span>
+            </div>
+            <p class="ayuda-escritura">
+                Escribe aquí lo que sientas, pienses o quieras guardar como recuerdo. Al darle a descargar, se crea una imagen que se guardara en tu celular con lo que escribiste, o puedes borrarlo y escribir otra cosa, yo no podre ver nada de lo que escribas aqui, amenos que tu me muestres, por eso te dije que queria hacer algo mas personal e intimo para ti, Te amo mi amor.
+            </p>
+
+            <textarea
+                id="notaLibre"
+                class="area-texto-cuaderno"
+                rows="6"
+                placeholder="Escribe aquí lo que estes pensando, lo que sientas por mi, lo que sientes ahora mismo, o solo desahogate..."
+            ></textarea>
+
+            <div class="acciones-escritura">
+                <button type="button" id="btnDescargarJpg" class="btn-verde-principal">Descargar en .jpg</button>
+                <button type="button" id="btnSoltarNota" class="btn-verde-secundario">Borrar texto</button>
+            </div>
+
+            <p id="estadoEscritura" class="estado-escritura" aria-live="polite"></p>
+        </section>
+
+        <div class="zona-regreso">
+            <a href="index.html" class="enlace-volver-verde">← Volver a la página principal</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
